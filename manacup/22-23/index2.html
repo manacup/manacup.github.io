@@ -545,6 +545,12 @@ console.log(urlParams)
     let idJSON = urlParams.idJSON || "1NgVOgvjLxu8vnO6Ut8RnkphEg5AvDMeM";
     let JSONfixe = "manacup_22-23.json"
     let usaJSONfixe =  "true" //urlParams.JSON //true/false
+    // ?json=fitxer.json: carrega un altre JSON d'aquesta mateixa carpeta.
+    // Nomes noms de fitxer (sense barres ni dos punts), mai adreces externes.
+    if (/^[\wÀ-ÿ .()-]+\.json$/i.test(urlParams.json || "")) {
+      JSONfixe = urlParams.json;
+      usaJSONfixe = "true";
+    }
     let mostrapestanyes = urlParams.mostrapestanyes || "no";
     if (mostrapestanyes === "si") {
       document.getElementById("collapsetabs").classList.add("show");
